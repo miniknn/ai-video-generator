@@ -2,7 +2,7 @@
 name: ai-video-generator
 description: "AI video generator - create videos from scripts with intelligent chapter parsing, model management, and system diagnostics. Use when: user wants to create AI videos, generate scripts with AI, manage models, or diagnose system issues."
 homepage: https://github.com/openclaw/ai-video-generator
-metadata: { "openclaw": { "emoji": "🎬", "requires": { "bins": ["python3", "curl"], "python_packages": ["gradio", "openai", "anthropic", "python-dotenv", "requests"] } } }
+metadata: { "openclaw": { "emoji": "🎬", "requires": { "bins": ["python3", "curl", "gh"], "python_packages": ["gradio", "openai", "anthropic", "python-dotenv", "requests"] }, "github": { "repo": "openclaw/ai-video-generator", "workflow": ".github/workflows/push.yml" } } }
 ---
 
 # AI Video Generator Skill
