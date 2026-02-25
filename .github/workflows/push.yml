@@ -1,0 +1,44 @@
+name: Publish Skill to GitHub
+
+on:
+  push:
+    branches: [ main, master, dev ]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "OpenClaw AI Bot"
+          git config --global user.email "openclaw-ai@github.com"
+
+      - name: Login to GitHub
+        run: gh auth login --with-token ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --title "Release ${{ github.ref_name }}" \
+            --notes "Auto-generated release for ${{ github.ref_name }}"
+
+      - name: Push changes
+        run: |
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git branch -M main
+          git push -u origin main
+
+      - name: Create Pull Request (for branches)
+        if: github.ref != 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          gh pr create \
+            --title "Skill Update: ${{ github.event.head_commit.message }}" \
+            --body "Automated skill update from branch \`${{ github.ref_name }}\`" \
+            --base main

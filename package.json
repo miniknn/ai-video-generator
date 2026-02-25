@@ -1,0 +1,47 @@
+{
+  "name": "ai-video-generator",
+  "version": "2.0.0",
+  "description": "AI Video Generator - Create videos from scripts with intelligent chapter parsing, model management, and system diagnostics",
+  "main": "ai_video_generator.py",
+  "scripts": {
+    "start": "python3 ai_video_generator.py",
+    "install": "pip install -r requirements.txt",
+    "test": "python3 -m py_compile ai_video_generator.py",
+    "lint": "flake8 ai_video_generator.py"
+  },
+  "keywords": [
+    "ai",
+    "video",
+    "generation",
+    "gradio",
+    "script",
+    "parsing",
+    "model",
+    "management",
+    "diagnostics"
+  ],
+  "author": "OpenClaw AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/ai-video-generator.git"
+  },
+  "homepage": "https://github.com/openclaw/ai-video-generator#readme",
+  "bugs": {
+    "url": "https://github.com/openclaw/ai-video-generator/issues"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "python": ">=3.8.0"
+  },
+  "files": [
+    "ai_video_generator.py",
+    "SKILL.md",
+    "README.md",
+    "requirements.txt",
+    ".env.example",
+    "LICENSE",
+    ".gitignore",
+    ".github"
+  ]
+}
